@@ -198,6 +198,20 @@ uat3 ansible_host=193.16.34.12
 ```
 
 
+## Ansible config file
+
+### ansible.cfg
+
+```shell
+[defaults]
+verbosity = 5
+log_path = /var/log/ansible.log
+command_warnings = False
+system_warnings = False
+action_warnings = False
+```
+
+
 ## Script
 
 ```shell
