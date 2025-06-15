@@ -96,3 +96,36 @@ rm "$TMP" "${TMP}.new"
 ```
 echo "*/10 * * * * /home/bitra/clean_cache.sh" | crontab -
 ```
+
+## Manual test
+
+```
+}
+[bitroidapps@uat1 ~]$ crontab -l | grep -vFx "* * * * * /usr/bin/date >> /tmp/date.log"
+[bitroidapps@uat1 ~]$ crontab -l | grep -Fx "* * * * * /usr/bin/date >> /tmp/date.log"
+* * * * * /usr/bin/date >> /tmp/date.log
+[bitroidapps@uat1 ~]$ crontab -l | grep -vFx "* * * * * /usr/bin/date >> /tmp/date.log"
+[bitroidapps@uat1 ~]$ crontab -l
+* * * * * /usr/bin/date >> /tmp/date.log
+[bitroidapps@uat1 ~]$ echo "* * * * * /usr/bin/date >> /tmp/date1.log" | crontab -
+[bitroidapps@uat1 ~]$ echo "* * * * * /usr/bin/date >> /tmp/date2.log" | crontab -
+[bitroidapps@uat1 ~]$ echo "* * * * * /usr/bin/date >> /tmp/date3.log" | crontab -
+[bitroidapps@uat1 ~]$ crontab -l | grep -Fx "* * * * * /usr/bin/date >> /tmp/date.log"
+[bitroidapps@uat1 ~]$ crontab -l | grep -vFx "* * * * * /usr/bin/date >> /tmp/date.log"
+* * * * * /usr/bin/date >> /tmp/date3.log
+[bitroidapps@uat1 ~]$ echo "* * * * * /usr/bin/date >> /tmp/date.log" | crontab -
+[bitroidapps@uat1 ~]$ crontab -l
+* * * * * /usr/bin/date >> /tmp/date.log
+[bitroidapps@uat1 ~]$ crontab -e
+crontab: installing new crontab
+[bitroidapps@uat1 ~]$ crontab -l | grep -vFx "* * * * * /usr/bin/date >> /tmp/date.log"
+* * * * * /usr/bin/date >> /tmp/date2.log
+* * * * * /usr/bin/date >> /tmp/date3.log
+* * * * * /usr/bin/date >> /tmp/date4.log
+[bitroidapps@uat1 ~]$ crontab -l | grep -vFx "* * * * * /usr/bin/date >> /tmp/date.log" | crontab -
+[bitroidapps@uat1 ~]$ crontab -l
+* * * * * /usr/bin/date >> /tmp/date2.log
+* * * * * /usr/bin/date >> /tmp/date3.log
+* * * * * /usr/bin/date >> /tmp/date4.log
+[bitroidapps@uat1 ~]$
+```
